@@ -5,7 +5,7 @@
 #   /wheel/odometry  (nav_msgs/Odometry)   — tick_to_odom node
 #   /imu/data        (sensor_msgs/Imu)     — imu_filter_madgwick node
 #
-# The EKF publishes /odometry/filtered, which agribot.launch.py
+# The EKF publishes /odometry/filtered, which pi_autonomy.launch.py
 # remaps to /odom for the navigation stack.
 #
 # State vector order (15 elements):
