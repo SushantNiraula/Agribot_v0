@@ -56,7 +56,10 @@ class TickToOdom(Node):
         # --- Publishers ---------------------------------------------------
         self.odom_pub = self.create_publisher(Odometry, '/wheel/odometry', 10)
 
-        # TF broadcaster lets rviz2 draw the robot frame without the EKF
+        # odom -> base_link TF. Set publish_tf:=false whenever the EKF runs with
+        # publish_tf: true, otherwise two nodes publish the same transform.
+        self.declare_parameter('publish_tf', True)
+        self.publish_tf = bool(self.get_parameter('publish_tf').value)
         self.tf_broadcaster = TransformBroadcaster(self)
 
         # --- State --------------------------------------------------------
@@ -169,12 +172,13 @@ class TickToOdom(Node):
 
         self.odom_pub.publish(odom)
 
-        # ---- Broadcast TF  odom → base_link ----------------------------
-        # This is a raw dead-reckoning transform.  The EKF will publish its
-        # own (filtered) version of the same transform — both can coexist
-        # but you should set publish_tf=false in the EKF if you only want
-        # one transform.  With publish_tf=true in ekf.yaml the EKF's TF
-        # wins because it is published later (same stamp, different source).
+        # ---- Broadcast TF  odom → base_link (raw dead reckoning) ---------
+        if self.publish_tf:
+            self._send_tf(now)
+
+        self.last_time = now
+
+    def _send_tf(self, now):
         tf = TransformStamped()
         tf.header.stamp            = now.to_msg()
         tf.header.frame_id         = 'odom'
@@ -184,8 +188,6 @@ class TickToOdom(Node):
         tf.transform.translation.z = 0.0
         tf.transform.rotation      = _yaw_to_quaternion(self.th)
         self.tf_broadcaster.sendTransform(tf)
-
-        self.last_time = now
 
 
 # ------------------------------------------------------------------ #

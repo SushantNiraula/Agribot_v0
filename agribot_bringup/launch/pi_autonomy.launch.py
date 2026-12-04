@@ -22,10 +22,10 @@ def generate_launch_description():
     hardware_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(PathJoinSubstitution(
             [FindPackageShare('agribot_bringup'), 'launch', 'hardware.launch.py'])),
-        launch_arguments={'use_lidar': 'false'}.items(),
+        launch_arguments={'use_lidar': 'false', 'odom_tf': 'false'}.items(),
     )
 
-    # tick_to_odom is already started by hardware.launch.py.
+    # tick_to_odom is started by hardware.launch.py (TF off; the EKF owns odom->base_link).
     ekf_node = Node(
         package='robot_localization', executable='ekf_node', name='ekf_filter_node',
         output='screen',
