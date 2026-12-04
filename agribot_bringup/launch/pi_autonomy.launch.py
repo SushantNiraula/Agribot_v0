@@ -25,7 +25,7 @@ def generate_launch_description():
         launch_arguments={'use_lidar': 'false', 'odom_tf': 'false'}.items(),
     )
 
-    # tick_to_odom is started by hardware.launch.py (TF off; the EKF owns odom->base_link).
+    # tick_to_odom is started by hardware.launch.py (TF off; the EKF owns odom->base_footprint).
     ekf_node = Node(
         package='robot_localization', executable='ekf_node', name='ekf_filter_node',
         output='screen',

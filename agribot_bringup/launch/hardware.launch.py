@@ -13,7 +13,7 @@ def generate_launch_description():
     
     # The RPLidar was used only in the first navigation iteration; it is off by default.
     use_lidar = LaunchConfiguration('use_lidar')
-    # tick_to_odom publishes odom -> base_link only when no EKF owns that TF.
+    # tick_to_odom publishes odom -> base_footprint only when no EKF owns that TF.
     odom_tf = LaunchConfiguration('odom_tf')
     try:
         sllidar_launch = os.path.join(
@@ -24,7 +24,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('use_lidar', default_value='false'),
         DeclareLaunchArgument('odom_tf', default_value='true',
-                              description='tick_to_odom publishes odom->base_link (false when the EKF runs)'),
+                              description='tick_to_odom publishes odom->base_footprint (false when the EKF runs)'),
         DeclareLaunchArgument('lidar_port', default_value='/dev/ttyUSB1'),
         DeclareLaunchArgument('lidar_baud', default_value='115200'),
         
