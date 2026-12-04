@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import rclpy
 from rclpy.node import Node
-from sensor_msgs.msg import Image
+from sensor_msgs.msg import CompressedImage, Image
 from geometry_msgs.msg import Twist
 from cv_bridge import CvBridge
 import cv2
@@ -14,8 +14,8 @@ class GreenFollower(Node):
         
         # Subscribe to the 5 FPS throttled image to save CPU
         self.image_sub = self.create_subscription(
-            Image, 
-            '/vision/image_throttled/compressed',  # Updated topic
+            CompressedImage,  # image_throttler publishes CompressedImage
+            '/vision/image_throttled/compressed',
             self.image_callback, 
             10
         )
@@ -34,8 +34,8 @@ class GreenFollower(Node):
 
     def image_callback(self, msg):
         try:
-            # 1. Convert ROS Image to OpenCV format
-            cv_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding='bgr8')
+            # 1. Decode the compressed ROS image to OpenCV format
+            cv_image = self.bridge.compressed_imgmsg_to_cv2(msg, desired_encoding='bgr8')
             height, width, _ = cv_image.shape
             
             # 2. Convert BGR to HSV (Hue, Saturation, Value) for better color tracking
