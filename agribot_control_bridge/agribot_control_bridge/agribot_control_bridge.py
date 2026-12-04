@@ -1,3 +1,5 @@
+import os
+
 import socketio
 import rclpy
 from rclpy.node import Node
@@ -12,7 +14,8 @@ class ControlBridge(Node):
         super().__init__("control_bridge")
 
         # 🔧 Parameters
-        self.declare_parameter("flask_url", "http://10.219.135.117:5000")
+        # Override with: export FLASK_URL=http://<host>:5000  or  -p flask_url:=...
+        self.declare_parameter("flask_url", os.environ.get("FLASK_URL", "http://localhost:5000"))
         self.declare_parameter("robot_id", "agribot-01")
 
         self.flask_url = self.get_parameter("flask_url").value

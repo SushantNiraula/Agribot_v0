@@ -4,7 +4,7 @@ package_name = 'agribot_base'
 
 setup(
     name=package_name,
-    version='0.0.0',
+    version='0.1.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages',
@@ -13,9 +13,9 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='agribot',
+    maintainer='Sushant Niraula',
     maintainer_email='sushantniraula01@gmail.com',
-    description='TODO: Package description',
+    description='Wheel odometry: converts left/right encoder ticks from the Pico 2 firmware into nav_msgs/Odometry on /wheel/odometry and (optionally) the odom to base_link TF.',
     license='Apache-2.0',
     extras_require={
         'test': [

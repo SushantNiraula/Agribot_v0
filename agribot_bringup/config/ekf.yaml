@@ -5,7 +5,7 @@
 #   /wheel/odometry  (nav_msgs/Odometry)   — tick_to_odom node
 #   /imu/data        (sensor_msgs/Imu)     — imu_filter_madgwick node
 #
-# The EKF publishes /odometry/filtered, which agribot.launch.py
+# The EKF publishes /odometry/filtered, which pi_autonomy.launch.py
 # remaps to /odom for the navigation stack.
 #
 # State vector order (15 elements):
@@ -19,12 +19,12 @@ ekf_filter_node:
     sensor_timeout: 0.1           # seconds before a sensor is considered stale
     two_d_mode: true              # Constrains Z, Roll, Pitch to zero (ground robot)
 
-    publish_tf: true              # EKF owns the odom → base_link TF
+    publish_tf: true              # EKF owns the odom → base_footprint TF
     print_diagnostics: true       # Helpful during bring-up; set false in production
 
     map_frame:       map
     odom_frame:      odom
-    base_link_frame: base_link
+    base_link_frame: base_footprint  # URDF root (base_footprint -> base_link)
     world_frame:     odom         # Use "odom" for local-only fusion (no GPS)
 
     # ------------------------------------------------------------------ #

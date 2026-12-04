@@ -14,7 +14,6 @@ diff_drive_controller:
     base_frame_id: base_footprint
     odom_frame_id: odom
     enable_odom_tf: true
-    use_stamped_vel: false
 
     # 6-wheel skid steer: 3 wheels per side
     left_wheel_names:
@@ -26,12 +25,10 @@ diff_drive_controller:
       - right_wheel_mid_joint
       - right_wheel_rear_joint
 
-    # MUST match your real robot later. For now, use your xacro properties if you want.
+    # Real robot (firmware + tick_to_odom): wheel radius 0.055 m, wheel base 0.50 m.
     wheel_separation: 0.51
     wheel_radius: 0.052
 
     cmd_vel_timeout: 0.5
-    linear.x.has_velocity_limits: true
     linear.x.max_velocity: 0.5
-    angular.z.has_velocity_limits: true
     angular.z.max_velocity: 1.5
