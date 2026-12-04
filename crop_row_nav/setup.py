@@ -4,18 +4,19 @@ package_name = 'crop_row_nav'
 
 setup(
     name=package_name,
-    version='0.0.0',
+    version='0.1.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/models', ['models/unet_quantized.tflite']),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='agribot',
+    maintainer='Sushant Niraula',
     maintainer_email='sushantniraula01@gmail.com',
-    description='TODO: Package description',
+    description='Camera-based crop-row navigation: HSV strip navigator with end-of-row state machine, green follower, image throttler and a LiteRT U-Net crop-row detector.',
     license='Apache-2.0',
     extras_require={
         'test': [

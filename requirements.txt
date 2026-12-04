@@ -1,0 +1,13 @@
+# Python packages that rosdep cannot install. ROS packages come from rosdep (see README).
+#   pip install -r requirements.txt --break-system-packages   (Ubuntu 24.04)
+
+# agribot_flask_bridge, agribot_control_bridge
+python-socketio[client]
+websocket-client
+
+# crop_row_nav/crop_row_detector (LiteRT U-Net); not needed for the HSV navigator
+ai-edge-litert
+
+# arm_control, on the Raspberry Pi only
+adafruit-circuitpython-servokit
+RPi.GPIO
