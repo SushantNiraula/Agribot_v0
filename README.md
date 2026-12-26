@@ -2,7 +2,11 @@
 
 Agribot is a skid-steer field rover that follows crop rows with a camera, stops at fixed intervals, and uses a 5-joint arm to photograph the crop and probe the soil. It started as my undergraduate major project in Electronics, Communication and Information Engineering and is now a ROS 2 Jazzy workspace I use for research on perception speed versus closed-loop navigation.
 
-<!-- TODO: add a photo or GIF of the robot here, e.g. docs/media/agribot.jpg -->
+| The rover | Following a crop row | Lowering the soil probe |
+| :---: | :---: | :---: |
+| <img src="docs/media/agribot.jpg" width="260" alt="Agribot, a six-wheel rover with a PVC frame and a 5-joint arm"> | <img src="docs/media/row-following.gif" width="260" alt="Agribot driving along an artificial crop row"> | <img src="docs/media/arm-probe.gif" width="260" alt="Agribot's arm lowering a soil probe next to a plant"> |
+
+*Clips are from a night test on artificial crop rows, shown at 2x speed.*
 
 **Hardware:** Raspberry Pi 4 (ROS 2) · Raspberry Pi Pico 2 with micro-ROS (wheel PI control, encoders, MPU6050) · Pi Camera v1.3 · ESP32-CAM on the arm · PCA9685 servo driver · soil-moisture sensor and pump · RPLidar A1 (optional, first iteration only)
 
@@ -112,6 +116,8 @@ The firmware stops the wheels if `/cmd_vel` stops arriving for 500 ms, but this 
 
 - **The software emergency stop is not connected.** The Flask bridges publish `/control/emergency_stop`, but no node subscribes to it. Use a physical power cut-off.
 - **Driving from the web app is disabled.** `agribot_flask_bridge` receives `cmd_vel` but does not publish it. Version `v1.0-demo` still has the separate `cmd_vel_bridge` package.
+- **Soil sensing is wet or dry only.** The code reads the sensor's digital output, and the Raspberry Pi 4 has no analog inputs. Measuring a moisture level needs the sensor's analog output, an external ADC and calibration.
+- **Watering is not precise.** Water leaves through an open tube instead of a spray nozzle, so it does not land accurately on the plant.
 - Simulation and real-robot geometry differ slightly (sim: 0.51 m track, 0.052 m wheel radius; firmware: 0.50 m, 0.055 m).
 - HSV thresholds and controller gains are hard-coded in the nodes and were tuned for one field and lighting condition.
 - No automated tests beyond the default ament linters.
