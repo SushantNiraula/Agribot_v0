@@ -14,7 +14,7 @@ class Esp32CamBridge(Node):
     def __init__(self):
         super().__init__('esp32_cam_bridge')
         
-        self.declare_parameter('esp32_ip', '10.63.158.232') 
+        self.declare_parameter('esp32_ip', '192.168.1.100')
         esp_ip = self.get_parameter('esp32_ip').get_parameter_value().string_value
         self.stream_url = f"http://{esp_ip}/stream"
         

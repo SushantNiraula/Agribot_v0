@@ -1,4 +1,4 @@
-# --- Secrets / local config (copy .env.example to .env)
+# --- Local secrets / config
 .env
 
 # --- ROS 2 / colcon

@@ -71,34 +71,30 @@ def generate_launch_description():
             on_exit=[spawn_joint_state, spawn_diff_drive],
         )
     )
-    cmd_vel_bridge = Node(
-        package="cmd_vel_bridge",
-        executable="cmd_vel_bridge",
-        name="cmd_vel_bridge",
-        output="screen",
-        parameters=[
-            use_sim_time,
-            {"in_topic": "/cmd_vel"},
-            {"out_topic": "/diff_drive_controller/cmd_vel"},
-        ],
-
-    )
-    ekf_node = Node(
-        package='robot_localization',
-        executable='ekf_node',
-        name='ekf_filter_node',
+    # Jazzy diff_drive_controller only accepts TwistStamped on ~/cmd_vel.
+    # Relay the plain Twist /cmd_vel used by all Agribot nodes (same as on hardware).
+    twist_stamper = Node(
+        package='twist_stamper',
+        executable='twist_stamper',
+        name='twist_stamper',
         output='screen',
-        parameters=[os.path.join(bringup_share, 'config', 'ekf.yaml')],
+        parameters=[use_sim_time, {'frame_id': 'base_footprint'}],
+        remappings=[
+            ('/cmd_vel_in', '/cmd_vel'),
+            ('/cmd_vel_out', '/diff_drive_controller/cmd_vel'),
+        ],
     )
+    # No EKF in simulation: diff_drive_controller already publishes odom and the
+    # odom -> base_footprint TF, and ekf.yaml expects /wheel/odometry from tick_to_odom.
     slam_node = Node(
-    package='slam_toolbox',
-    executable='async_slam_toolbox_node',
-    name='slam_toolbox',
-    output='screen',
-    parameters=[os.path.join(bringup_share, 'config', 'slam.yaml')],
-)
-    # --- Lifecycle Management for SLAM Toolbox ---
-    
+        package='slam_toolbox',
+        executable='async_slam_toolbox_node',
+        name='slam_toolbox',
+        output='screen',
+        parameters=[os.path.join(bringup_share, 'config', 'slam.yaml')],
+    )
+
+    # --- Lifecycle management for SLAM Toolbox ---
     configure_slam = ExecuteProcess(
         cmd=["ros2", "lifecycle", "set", "/slam_toolbox", "configure"],
         output="screen"
@@ -111,7 +107,7 @@ def generate_launch_description():
 
     # Delay configure to ensure SLAM toolbox is up and listening
     delay_configure = TimerAction(
-        period=3.0, 
+        period=3.0,
         actions=[configure_slam]
     )
 
@@ -123,28 +119,14 @@ def generate_launch_description():
         )
     )
 
-
-
     return LaunchDescription([
         gazebo,
         ros_gz_bridge,
         robot_state_publisher,
         spawn_robot,
         controllers_after_spawn,
-        cmd_vel_bridge,
-        ekf_node,
+        twist_stamper,
         slam_node,
-        delay_configure, 
-        activate_after_configure, 
-        # Node(
-        #     package="tf2_ros",
-        #     executable="static_transform_publisher",
-        #     arguments=[
-        #         "0", "0", "0",
-        #         "0", "0", "0",
-        #         "base_footprint",
-        #         "agribot/base_footprint/gpu_lidar"
-        #     ],
-        # ),
-        
+        delay_configure,
+        activate_after_configure,
     ])

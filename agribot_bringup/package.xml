@@ -1,35 +1,43 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-<name>agribot_bringup</name>
-  <version>0.0.0</version>
-<description>The agribot_bringup package</description>
-  <maintainer email="todo@todo.com">author</maintainer>
+  <name>agribot_bringup</name>
+  <version>0.1.0</version>
+  <description>Launch files and configuration (EKF, SLAM, Gazebo bridge) for running Agribot in simulation and on the real robot.</description>
+  <maintainer email="sushantniraula01@gmail.com">Sushant Niraula</maintainer>
   <license>Apache-2.0</license>
 
-    <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake</buildtool_depend>
 
   <!-- Launch system -->
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>ament_index_python</exec_depend>
-  <depend>foxglove_bridge</depend>
+  <exec_depend>xacro</exec_depend>
 
-  <depend>rclcpp</depend>
-  <depend>geometry_msgs</depend>
-  <depend>xacro</depend>
-  <depend>rviz2</depend>
-  <depend>robot_state_publisher</depend>
-  <depend>joint_state_publisher</depend>
-  <depend>joint_state_publisher_gui</depend>
-  <exec_depend>urdf</exec_depend>
-  <exec_depend>ros2launch</exec_depend>
-  <exec_depend>ros2_gz_sim</exec_depend>
-  <exec_depend>gz_ros2_control</exec_depend>
+  <!-- Agribot packages -->
+  <exec_depend>agribot_description</exec_depend>
+  <exec_depend>agribot_controller</exec_depend>
+  <exec_depend>agribot_base</exec_depend>
+  <exec_depend>crop_row_nav</exec_depend>
+  <exec_depend>arm_control</exec_depend>
+  <exec_depend>esp_cam_work</exec_depend>
 
-    <!-- If you use ros_gz (Gazebo Harmonic/Ignition bridge) -->
+  <!-- Simulation (gazebo.launch.py) -->
   <exec_depend>ros_gz_sim</exec_depend>
   <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>gz_ros2_control</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>twist_stamper</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+
+  <!-- Real robot (hardware.launch.py, pi_autonomy.launch.py) -->
+  <exec_depend>imu_filter_madgwick</exec_depend>
+  <exec_depend>robot_localization</exec_depend>
+  <exec_depend>camera_ros</exec_depend>
+  <!-- Built from source, not resolvable by rosdep (see README):
+       micro_ros_agent (micro_ros_setup), sllidar_ros2 (only with use_lidar:=true) -->
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

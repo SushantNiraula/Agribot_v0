@@ -2,9 +2,9 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>agribot_base</name>
-  <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="sushantniraula01@gmail.com">agribot</maintainer>
+  <version>0.1.0</version>
+  <description>Wheel odometry: converts left/right encoder ticks from the Pico 2 firmware into nav_msgs/Odometry on /wheel/odometry and (optionally) the odom to base_link TF.</description>
+  <maintainer email="sushantniraula01@gmail.com">Sushant Niraula</maintainer>
   <license>Apache-2.0</license>
 
   <depend>rclpy</depend>

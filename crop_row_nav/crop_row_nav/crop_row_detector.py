@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
+import os
+
 import rclpy
 from rclpy.node import Node
+from ament_index_python.packages import get_package_share_directory
 from sensor_msgs.msg import Image
 from cv_bridge import CvBridge
 import cv2
@@ -13,8 +16,10 @@ class CropRowDetector(Node):
     def __init__(self):
         super().__init__('crop_row_detector')
         
-        # Hardcoded path to your model
-        model_path = '/home/agribot/project_ws/src/Agribot_v0/crop_row_nav/models/unet_quantized.tflite'     
+        default_model = os.path.join(
+            get_package_share_directory('crop_row_nav'), 'models', 'unet_quantized.tflite')
+        self.declare_parameter('model_path', default_model)
+        model_path = self.get_parameter('model_path').value
         self.get_logger().info("Loading LiteRT Model with 4 Threads...")
         
         # OPTIMIZATION 1: Force LiteRT to use all 4 cores of the Raspberry Pi

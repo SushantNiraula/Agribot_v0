@@ -6,8 +6,7 @@ These are separate from the ROS 2 `arm_control` package.
 | Script | Purpose |
 | --- | --- |
 | `calibrate.py` | Type a PCA9685 channel and angle to move one servo |
-| `server.py` | Web sliders and in-memory record/replay (first version) |
-| `record_server.py` | Same, with smoothed motion and Save to `sequence.json` |
+| `record_server.py` | Web sliders with smoothed motion; record and Save to `sequence.json` |
 | `run_task.py` | Go home, then loop the saved `sequence.json` until Ctrl+C |
 
 Channels: A base = 0, B shoulder = 1 and 5 (mirrored, 180 - angle), C elbow = 2, D wrist = 3, E gripper = 4.
@@ -25,4 +24,4 @@ python3 run_task.py         # replays sequence.json in a loop
 
 - `run_task.py` loops forever. Clear hands and the workspace before starting.
 - The web servers listen on 0.0.0.0 with CORS open and no login. Use a trusted lab network only.
-- Check joint limits with `calibrate.py` before recording. Sliders in `server.py` allow 0-180 degrees.
+- Check joint limits with `calibrate.py` before recording. Sliders allow 0-180 degrees.

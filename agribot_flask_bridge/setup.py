@@ -4,7 +4,7 @@ package_name = 'agribot_flask_bridge'
 
 setup(
     name=package_name,
-    version='0.0.0',
+    version='0.1.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages',
@@ -13,9 +13,9 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='agribot',
+    maintainer='Sushant Niraula',
     maintainer_email='sushantniraula01@gmail.com',
-    description='TODO: Package description',
+    description='Socket.IO client that streams telemetry and camera images to the Flask monitoring server and receives cmd_vel, control mode, emergency stop and arm commands.',
     license='Apache-2.0',
     extras_require={
         'test': [

@@ -4,7 +4,7 @@ package_name = 'esp_cam_work'
 
 setup(
     name=package_name,
-    version='0.0.0',
+    version='0.1.0',
     packages=find_packages(exclude=['test']),
     data_files=[
         ('share/ament_index/resource_index/packages',
@@ -13,9 +13,9 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='agribot',
+    maintainer='Sushant Niraula',
     maintainer_email='sushantniraula01@gmail.com',
-    description='TODO: Package description',
+    description='Reads the ESP32-CAM HTTP stream and publishes it as ROS 2 image topics.',
     license='Apache-2.0',
     extras_require={
         'test': [

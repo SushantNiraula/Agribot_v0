@@ -1,3 +1,4 @@
+import os
 import time
 import math
 import socketio
@@ -12,11 +13,6 @@ import base64
 from sensor_msgs.msg import CompressedImage
 from std_msgs.msg import String, Bool
 from geometry_msgs.msg import Twist
-
-# from dotenv import load_dotenv
-# import os
-
-# load_dotenv()  # ✅ loads .env file
 
 def yaw_from_quat(qx, qy, qz, qw) -> float:
     siny_cosp = 2.0 * (qw * qz + qx * qy)
@@ -46,7 +42,8 @@ class ImuToFlaskBridge(Node):
         super().__init__("imu_to_flask_bridge")
 
 
-        self.declare_parameter("flask_url", "http://10.63.158.117:5000")
+        # Override with: export FLASK_URL=http://<host>:5000  or  -p flask_url:=...
+        self.declare_parameter("flask_url", os.environ.get("FLASK_URL", "http://localhost:5000"))
         self.declare_parameter("imu_topic", "/imu/data")
         self.declare_parameter("odom_topic", "/odom")
         self.declare_parameter("emit_rate_hz", 10.0)
