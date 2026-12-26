@@ -17,7 +17,7 @@ Agribot is a skid-steer field rover that follows crop rows with a camera, stops 
 | HSV crop-row navigator with end-of-row turn and inspection stops | In `pi_autonomy.launch.py` (default) |
 | Green-blob follower (simpler baseline) | In `pi_autonomy.launch.py` (`nav_type:=green_follower`) |
 | Arm inspection action (image capture, soil probe, watering) | In `pi_autonomy.launch.py` |
-| Flask monitoring and manual control bridges | Run separately |
+| Flask bridges: monitoring, mode and arm commands | Run separately; web driving is disabled |
 | U-Net crop-row detector (LiteRT) | Standalone node for experiments, not wired into navigation |
 | Gazebo simulation: drive, IMU, LiDAR, SLAM | In `gazebo.launch.py`; no camera in sim yet |
 | Nav2, learned-perception navigation, sim crop field | Planned |
@@ -34,7 +34,7 @@ Agribot is a skid-steer field rover that follows crop rows with a camera, stops 
 | `arm_control/` | `CropInspection` action server, arm teleop, image saver |
 | `agribot_interfaces/` | `CropInspection.action` |
 | `esp_cam_work/` | ESP32-CAM HTTP stream → ROS image topics |
-| `agribot_flask_bridge/` | Telemetry and camera to the Flask server; cmd_vel, mode and e-stop from it |
+| `agribot_flask_bridge/` | Telemetry and camera to the Flask server; mode and arm commands from it |
 | `agribot_control_bridge/` | Inspection events and arm feedback to and from the Flask server |
 | `firmware/pico2/` | Pico 2 micro-ROS firmware ([README](firmware/pico2/README.md)) |
 | `hardware/arm_pi/` | Standalone arm calibration and record/replay scripts ([README](hardware/arm_pi/README.md)) |
@@ -95,7 +95,7 @@ ros2 run agribot_control_bridge agribot_control_bridge
 
 | Topic | Type | Publisher → subscriber |
 | --- | --- | --- |
-| `/cmd_vel` | `geometry_msgs/Twist` | navigator or Flask bridge → Pico 2 firmware |
+| `/cmd_vel` | `geometry_msgs/Twist` | navigator → Pico 2 firmware |
 | `/left_ticks`, `/right_ticks` | `std_msgs/Int32` | firmware → `tick_to_odom` |
 | `/imu/data_raw` → `/imu/data` | `sensor_msgs/Imu` | firmware → Madgwick filter → EKF |
 | `/wheel/odometry` | `nav_msgs/Odometry` | `tick_to_odom` → EKF, navigator |
@@ -110,6 +110,8 @@ The firmware stops the wheels if `/cmd_vel` stops arriving for 500 ms, but this 
 
 ## Known limitations
 
+- **The software emergency stop is not connected.** The Flask bridges publish `/control/emergency_stop`, but no node subscribes to it. Use a physical power cut-off.
+- **Driving from the web app is disabled.** `agribot_flask_bridge` receives `cmd_vel` but does not publish it. Version `v1.0-demo` still has the separate `cmd_vel_bridge` package.
 - Simulation and real-robot geometry differ slightly (sim: 0.51 m track, 0.052 m wheel radius; firmware: 0.50 m, 0.055 m).
 - HSV thresholds and controller gains are hard-coded in the nodes and were tuned for one field and lighting condition.
 - No automated tests beyond the default ament linters.
